@@ -1,0 +1,43 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+CREATE TABLE users(
+    user_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_name VARCHAR(255),
+    user_email VARCHAR(255),
+    user_password VARCHAR(255)
+);
+
+-------------------------------------------------------------------
+UUID means:  Universally Unique Identifier
+
+Used because:
+
+IDs become unique globally
+safer than normal integers
+hard to guess
+
+
+---------------------------------------------------------
+
+Steps
+npm init -y
+npm install express cors pg bcrypt jsonwebtoken dotenv
+npm install nodemon -D
+npm install dotenv
+
+
+
+"scripts": {
+   "start": "nodemon index.js"
+}
+
+
+npm start
+
+----------------------------------------------------
+React Frontend:
+
+cd client
+npx create-react-app .
+npm install axios
+npm start
